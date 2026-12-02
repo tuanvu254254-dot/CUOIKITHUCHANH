@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ Bài Tập 38 - Tổng Hợp Thực Hành Web</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+        .header h1 {
+            font-size: 1.9rem;
+            margin-bottom: 0.75rem;
+        }
+        .student-info {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.6rem 1.5rem;
+            border-radius: 999px;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+        .navbar {
+            background-color: #0f172a;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .nav-list {
+            max-width: 1100px;
+            margin: 0 auto;
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+        }
+        .nav-list a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .nav-list a:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+        }
+        .card h2 {
+            font-size: 1.25rem;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eff6ff;
+        }
+        .link-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .link-list a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .link-list a:hover {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+            color: #1d4ed8;
+            transform: translateX(4px);
+        }
+        .highlight-card {
+            border: 2px solid #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>PORTFOLIO THỰC HÀNH LẬP TRÌNH WEB</h1>
+        <!-- Thay Họ tên và Mã SV của bạn vào dòng dưới đây -->
+        <div class="student-info">
+            Họ và tên: <strong>Bùi Huỳnh Tuấn Vũ</strong>  |  MSSV: <strong>241A010778</strong>
+        </div>
+    </header>
+
+    <!-- Menu điều hướng nhanh -->
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li><a href="index.html">🎬 Movie Discovery App (BT38)</a></li>
+            <li><a href="#nhom-t">Bài tập T4 - T8</a></li>
+            <li><a href="#nhom-k">Bài tập K4 - K8</a></li>
+            <li><a href="#bt37-38">Kết quả BT37 & BT38</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Cột 1: Kết quả Bài tập 37 & 38 -->
+        <section class="card highlight-card" id="bt37-38">
+            <h2>Bài Tập Chính (BT37 & BT38)</h2>
+            <ul class="link-list">
+                <li>
+                    <!-- Thay bằng link deploy BT37 của bạn -->
+                    <a href="bt37.jpg" target="_blank">
+                        <span>📌 Kết quả Bài tập 37</span>
+                        <span>Mở trang →</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="index.html">
+                        <span>🎬 Kết quả Bài tập 38 (Movie Discovery App)</span>
+                        <span>Chạy ứng dụng →</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Cột 2: Bài tập T4 - T8 -->
+        <section class="card" id="nhom-t">
+            <h2>Danh Sách Bài Tập T4 – T8</h2>
+            <ul class="link-list">
+                <!-- Thay các link href bằng URL chạy được của các bài T4-T8 bạn đã làm -->
+                <li><a href="t4.html" target="_blank"><span>Bài tập T4</span><span>Xem kết quả →</span></a></li>
+                <li><a href="t5.html" target="_blank"><span>Bài tập T5</span><span>Xem kết quả →</span></a></li>
+                <li><a href="t6.html" target="_blank"><span>Bài tập T6</span><span>Xem kết quả →</span></a></li>
+                <li><a href="t7.html" target="_blank"><span>Bài tập T7</span><span>Xem kết quả →</span></a></li>
+                <li><a href="t8.html" target="_blank"><span>Bài tập T8</span><span>Xem kết quả →</span></a></li>
+            </ul>
+        </section>
+
+        <!-- Cột 3: Bài tập K4 - K8 -->
+        <section class="card" id="nhom-k">
+            <h2>Danh Sách Bài Tập K4 – K8</h2>
+            <ul class="link-list">
+                <!-- Thay các link href bằng URL chạy được của các bài K4-K8 bạn đã làm -->
+                <li><a href="k4.html" target="_blank"><span>Bài tập K4</span><span>Xem kết quả →</span></a></li>
+                <li><a href="k5.html" target="_blank"><span>Bài tập K5</span><span>Xem kết quả →</span></a></li>
+                <li><a href="k6.html" target="_blank"><span>Bài tập K6</span><span>Xem kết quả →</span></a></li>
+                <li><a href="k7.html" target="_blank"><span>Bài tập K7</span><span>Xem kết quả →</span></a></li>
+                <li><a href="k8.html" target="_blank"><span>Bài tập K8</span><span>Xem kết quả →</span></a></li>
+            </ul>
+        </section>
+    </main>
+
+</body>
+</html>

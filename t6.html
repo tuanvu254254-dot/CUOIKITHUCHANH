@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm tra số chẵn lẻ</title>
+</head>
+<body>
+    <h2>Kiểm tra số chẵn/lẻ</h2>
+
+    <input type="number" id="number" placeholder="Nhập một số nguyên">
+    <button onclick="kiemTra()">Kiểm tra</button>
+
+    <p id="result"></p>
+
+    <script>
+        function kiemTra() {
+            const rawValue = document.getElementById("number").value.trim();
+            const resultEl = document.getElementById("result");
+
+            // 1. Kiểm tra nếu người dùng chưa nhập gì
+            if (rawValue === "") {
+                resultEl.textContent = "Vui lòng nhập một số!";
+                return;
+            }
+
+            const n = Number(rawValue);
+
+            // 2. Kiểm tra nếu không phải số nguyên (ví dụ: 4.5)
+            if (!Number.isInteger(n)) {
+                resultEl.textContent = n + " không phải là số nguyên (chỉ số nguyên mới xét chẵn/lẻ).";
+                return;
+            }
+
+            // 3. Kiểm tra chẵn / lẻ
+            if (n % 2 === 0) {
+                resultEl.textContent = n + " là số chẵn";
+            } else {
+                resultEl.textContent = n + " là số lẻ";
+            }
+        }
+    </script>
+</body>
+</html>

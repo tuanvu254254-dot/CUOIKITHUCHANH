@@ -1,0 +1,187 @@
+<!DOCTYPE html> 
+
+<html lang="vi"> 
+
+<head> 
+
+    <meta charset="UTF-8"> 
+
+    <title>Phân Trang Danh Sách</title> 
+
+    <style> 
+
+        body { 
+
+            font-family: Arial, sans-serif; 
+
+        } 
+
+ 
+
+        ul { 
+
+            padding-left: 20px; 
+
+        } 
+
+ 
+
+        button { 
+
+            margin: 5px; 
+
+            padding: 5px 10px; 
+
+            cursor: pointer; 
+
+        } 
+
+ 
+
+        .active { 
+
+            background-color: blue; 
+
+            color: white; 
+
+        } 
+
+    </style> 
+
+</head> 
+
+<body> 
+
+ 
+
+    <h2>Danh sách 50 mục</h2> 
+
+ 
+
+    <ul id="list"></ul> 
+
+ 
+
+    <div id="pagination"></div> 
+
+ 
+
+    <script> 
+
+        // Tạo 50 mục 
+
+        const items = []; 
+
+ 
+
+        for (let i = 1; i <= 50; i++) { 
+
+            items.push("Mục " + i); 
+
+        } 
+
+ 
+
+        const itemsPerPage = 10; 
+
+        const totalPages = Math.ceil(items.length / itemsPerPage); 
+
+ 
+
+        // Hiển thị dữ liệu theo trang 
+
+        function showPage(page) { 
+
+            const list = document.getElementById("list"); 
+
+            list.innerHTML = ""; 
+
+ 
+
+            const start = (page - 1) * itemsPerPage; 
+
+            const end = start + itemsPerPage; 
+
+ 
+
+            const pageItems = items.slice(start, end); 
+
+ 
+
+            pageItems.forEach(item => { 
+
+                const li = document.createElement("li"); 
+
+                li.textContent = item; 
+
+                list.appendChild(li); 
+
+            }); 
+
+ 
+
+            // Cập nhật nút đang được chọn 
+
+            document.querySelectorAll("#pagination button") 
+
+                .forEach(btn => btn.classList.remove("active")); 
+
+ 
+
+            document.getElementById("btn-" + page) 
+
+                .classList.add("active"); 
+
+        } 
+
+ 
+
+        // Tạo nút phân trang 
+
+        function createPagination() { 
+
+            const pagination = document.getElementById("pagination"); 
+
+ 
+
+            for (let i = 1; i <= totalPages; i++) { 
+
+                const button = document.createElement("button"); 
+
+ 
+
+                button.textContent = i; 
+
+                button.id = "btn-" + i; 
+
+ 
+
+                button.addEventListener("click", function () { 
+
+                    showPage(i); 
+
+                }); 
+
+ 
+
+                pagination.appendChild(button); 
+
+            } 
+
+        } 
+
+ 
+
+        createPagination(); 
+
+        showPage(1); // Hiển thị trang đầu tiên 
+
+    </script> 
+
+ 
+
+</body> 
+
+</html> 
+
+ 

@@ -1,0 +1,93 @@
+<!DOCTYPE html> 
+
+<html lang="vi"> 
+
+<head> 
+
+    <meta charset="UTF-8"> 
+
+    <title>Di chuyển bằng bàn phím</title> 
+
+    <style> 
+
+        #box { 
+
+            width: 100px; 
+
+            height: 100px; 
+
+            background-color: royalblue; 
+
+            position: absolute; 
+
+            top: 200px; 
+
+            left: 200px; 
+
+        } 
+
+    </style> 
+
+</head> 
+
+<body> 
+
+ 
+
+    <div id="box"></div> 
+
+ 
+
+    <script> 
+
+        const box = document.getElementById("box"); 
+
+        const step = 10; // số pixel di chuyển mỗi lần nhấn phím 
+
+ 
+
+        document.addEventListener("keydown", function(event) { 
+
+            switch (event.key) { 
+
+                case "ArrowUp": 
+
+                    box.style.top = (box.offsetTop - step) + "px"; 
+
+                    break; 
+
+ 
+
+                case "ArrowDown": 
+
+                    box.style.top = (box.offsetTop + step) + "px"; 
+
+                    break; 
+
+ 
+
+                case "ArrowLeft": 
+
+                    box.style.left = (box.offsetLeft - step) + "px"; 
+
+                    break; 
+
+ 
+
+                case "ArrowRight": 
+
+                    box.style.left = (box.offsetLeft + step) + "px"; 
+
+                    break; 
+
+            } 
+
+        }); 
+
+    </script> 
+
+ 
+
+</body> 
+
+</html>

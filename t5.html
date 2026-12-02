@@ -1,0 +1,51 @@
+<!DOCTYPE html> 
+
+<html lang="vi"> 
+
+<head> 
+
+    <meta charset="UTF-8"> 
+
+    <title>Đếm ngược thời gian</title> 
+
+</head> 
+
+<body> 
+
+    <h1 id="countdown">10</h1> 
+
+ 
+
+    <script> 
+
+        let time = 10; 
+
+ 
+
+        const countdownElement = document.getElementById("countdown"); 
+
+ 
+
+        const timer = setInterval(function() { 
+
+            countdownElement.textContent = time; 
+
+            time--; 
+
+ 
+
+            if (time < 0) { 
+
+                clearInterval(timer); 
+
+                countdownElement.textContent = "Hết giờ!"; 
+
+            } 
+
+        }, 1000); 
+
+    </script> 
+
+</body> 
+
+</html>
